@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZSalie · Aspiring Data Analyst</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0d9488; /* Teal accent */
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== HEADER / NAVIGATION ===== */
+        nav {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0d9488; /* Teal on hover */
+        }
+
+        /* ===== HERO SECTION (with subtle dot pattern and teal gradient) ===== */
+        #hero {
+            /* Gradient with teal tint */
+            background: linear-gradient(135deg, #ccfbf1 0%, #ffffff 100%);
+            /* Overlay dot pattern */
+            background-image: 
+                linear-gradient(135deg, #ccfbf1 0%, #ffffff 100%),
+                radial-gradient(circle at 20px 20px, rgba(13,148,136,0.05) 2px, transparent 2px);
+            background-size: auto, 40px 40px;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.4rem;
+            color: #334155;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .hero-content .btn {
+            display: inline-block;
+            background-color: #0d9488; /* Teal button */
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .hero-content .btn:hover {
+            background-color: #0f766e; /* Darker teal on hover */
+        }
+
+        /* ===== ABOUT ===== */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px -5px rgba(13,148,136,0.2); /* Teal shadow */
+        }
+
+        .about-text {
+            flex: 1;
+            font-size: 1.1rem;
+            color: #334155;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            border-color: #0d9488; /* Teal border on hover */
+            color: #0d9488;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(13,148,136,0.2); /* Teal shadow on hover */
+            border-color: #cbd5e1;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .project-desc {
+            color: #475569;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-badge {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .project-links a {
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .project-links i {
+            margin-right: 5px;
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-item {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .edu-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .edu-meta {
+            color: #64748b;
+            margin: 8px 0 4px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .contact-links a:hover {
+            color: #0d9488; /* Teal on hover */
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: white;
+            padding: 24px;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ZSalie</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with teal pattern -->
+    <section id="hero">
+        <div class="hero-content container">
+            <h1>ZSalie</h1>
+            <p class="tagline">Third-Year BIT · Aspiring Data Analyst</p>
+            <a href="#projects" class="btn">See My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <!-- Image path set to your existing filename: profile.jpg.jpg -->
+            <img src="assets/profile.jpg.jpg" alt="ZSalie" class="profile-img">
+            <div class="about-text">
+                <p>
+                    I am a driven and accomplished third-year Bachelor of Computer and Information Sciences 
+                    (Application Development) student at EMERIS South Africa, specialising in data analytics. 
+                    I demonstrate a strong aptitude for interpreting data, assessing trends, and applying insights 
+                    to inform decision-making within academic and leadership contexts.
+                </p>
+                <p>
+                    I'm currently seeking a graduate role where I can contribute to impactful projects and continue learning.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">Kotlin</span>
+            <span class="skill-tag">ASP.NET Core</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">REST APIs</span>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <!-- PROJECT 1: CV Portfolio Website -->
+            <div class="project-card">
+                <h3 class="project-title">CV Portfolio Website</h3>
+                <p class="project-desc">
+                    A responsive personal portfolio website built with HTML, CSS, and JavaScript to showcase my skills and projects. 
+                    Includes a clean, modern design and is hosted on GitHub Pages.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/ZSalie/CV_Portfolio_ICE1_PROG7311" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <!-- PROJECT 2: College Claims System (ASP.NET Core MVC) -->
+            <div class="project-card">
+                <h3 class="project-title">College Claims System</h3>
+                <p class="project-desc">
+                    A comprehensive ASP.NET Core MVC web application for managing academic claims within a college environment. 
+                    Implements role-based workflow for Lecturers, Coordinators, Managers, and HR, with file upload, approval tracking, 
+                    and secure authentication.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">ASP.NET Core</span>
+                    <span class="tech-badge">C#</span>
+                    <span class="tech-badge">MVC</span>
+                    <span class="tech-badge">SQL Server</span>
+                    <span class="tech-badge">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/ZSalie/PROG6212_PART3_St10455456_POE.git" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section container">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-item">
+            <div class="edu-title">Bachelor of Computer and Information Sciences (Application Development)</div>
+            <div class="edu-meta">EMERIS South Africa · Expected Graduation 2026</div>
+            <p>Relevant modules: Information Systems, Programming C# and Programming Kotlin, Databases, Principles of Security, Project Management, Introduction to Research.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+        <h2 class="section-title">Contact</h2>
+        <p style="text-align: center; color: #475569; max-width: 500px; margin: 0 auto;">
+            Feel free to reach out — I'm always open to discussing new opportunities, collaborations, or just tech in general.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:zee.emeris@fakeEmail.com"><i class="fas fa-envelope"></i> zee.emeris@fakeEmail.com</a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/ZSalie" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 ZSalie. Built with care.</p>
+    </footer>
+
+    <!-- Optional JavaScript (smooth scrolling) -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
